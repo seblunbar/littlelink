@@ -124,7 +124,8 @@ footer {
 	max-width: 18.75rem; /* Matches .button width (300px) */
 }
 .media-showcase video,
-.media-showcase img {
+.media-showcase img,
+.media-showcase iframe {
 	display: block;
 	width: 100%;
 	aspect-ratio: 16 / 9;
