@@ -89,6 +89,13 @@
 	background-image:linear-gradient(to bottom,#F452FF,#832BC1);
 }
 
+/* ArtStation */
+.button-artstation {
+	--button-text:#ffffff;
+	--button-background:#171717;
+	--button-border:1px solid #333333;
+}
+
 /* Bandcamp */
 .button-bandcamp {
 	--button-text:#ffffff;
@@ -257,6 +264,12 @@
 	--button-text:#000000;
 	--button-background:#FFFFFF;
 	--button-border:1px solid #212121;
+}
+
+/* Gumroad */
+.button-gumroad {
+	--button-text:#000000;
+	--button-background:#FF90E8;
 }
 
 /* Hashnode */
@@ -511,6 +524,12 @@
 .button-substack {
 	--button-text:#ffffff;
 	--button-background:#FF6719;
+}
+
+/* Superhive */
+.button-superhive {
+	--button-text:#ffffff;
+	--button-background:#FF6B00;
 }
 
 /* Telegram */
