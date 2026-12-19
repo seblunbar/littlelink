@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1232" height="672" rx="20" fill="none" stroke="#3f3f46" stroke-width="2" stroke-dasharray="10 10"/>
+  <circle cx="640" cy="320" r="56" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <polygon points="626,294 626,346 670,320" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="640" y="425" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" fill="#f4f4f5">Video Placeholder</text>
+  <text x="640" y="465" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#a1a1aa">Coloca tu archivo en media/showcase.mp4</text>
+</svg>
