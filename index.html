@@ -105,9 +105,8 @@
       </nav>
 
       <!-- Media Showcase -->
-      <div class="media-showcase">
+      <div class="media-showcase" id="media-showcase">
         <iframe src="https://www.youtube.com/embed/Arq2mPU0Q_M" title="munbythestars Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p class="media-caption">Showcase / Reel</p>
       </div>
       </main>
 
@@ -118,6 +117,23 @@
 
     </div>
   </div>
+
+  <script>
+    (function () {
+      var showcase = document.getElementById('media-showcase');
+      if (!showcase || !('IntersectionObserver' in window)) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            showcase.classList.add('is-expanded');
+          } else {
+            showcase.classList.remove('is-expanded');
+          }
+        });
+      }, { threshold: 0.6 });
+      observer.observe(showcase);
+    })();
+  </script>
 
 </body>
 

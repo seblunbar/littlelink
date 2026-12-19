@@ -117,11 +117,16 @@ footer {
     font-size:var(--scale-0);
 }
 
-/* Media Showcase (Video / Photo Placeholder) */
+/* Media Showcase (Video / Photo) */
 .media-showcase {
 	margin: var(--spacing-l) auto 0 auto;
 	width: 100%;
-	max-width: 18.75rem; /* Matches .button width (300px) */
+	max-width: 21rem; /* Slightly wider than buttons initially */
+	transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.media-showcase.is-expanded,
+.media-showcase:focus-within {
+	max-width: 34rem; /* Expands smoothly when scrolled into view or playing */
 }
 .media-showcase video,
 .media-showcase img,
@@ -133,11 +138,11 @@ footer {
 	border-radius: 0.75rem;
 	background-color: #18181b;
 	border: 1px solid rgba(128, 128, 128, 0.3);
+	transition: box-shadow 0.45s ease;
 }
-.media-caption {
-	margin-top: var(--spacing-xs);
-	font-size: 0.875rem;
-	opacity: 0.7;
+.media-showcase.is-expanded iframe,
+.media-showcase:focus-within iframe {
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* Responsive adjustments */
