@@ -121,17 +121,22 @@
   <script>
     (function () {
       var showcase = document.getElementById('media-showcase');
-      if (!showcase || !('IntersectionObserver' in window)) return;
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            showcase.classList.add('is-expanded');
-          } else {
-            showcase.classList.remove('is-expanded');
-          }
-        });
-      }, { threshold: 0.6 });
-      observer.observe(showcase);
+      if (!showcase) return;
+
+      var SHOW_AT_SCROLL_Y = 80;
+      var HIDE_BELOW_SCROLL_Y = 25;
+
+      function updateShowcaseOnScroll() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (y >= SHOW_AT_SCROLL_Y) {
+          showcase.classList.add('is-visible', 'is-expanded');
+        } else if (y < HIDE_BELOW_SCROLL_Y) {
+          showcase.classList.remove('is-visible', 'is-expanded');
+        }
+      }
+
+      window.addEventListener('scroll', updateShowcaseOnScroll, { passive: true });
+      updateShowcaseOnScroll();
     })();
   </script>
 

@@ -119,14 +119,25 @@ footer {
 
 /* Media Showcase (Video / Photo) */
 .media-showcase {
-	margin: var(--spacing-l) auto 0 auto;
+	margin: var(--spacing-xxl) auto 0 auto;
 	width: 100%;
-	max-width: 21rem; /* Slightly wider than buttons initially */
-	transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	max-width: 21rem;
+	opacity: 0;
+	transform: translateY(28px);
+	pointer-events: none;
+	transition:
+		opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+		max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.media-showcase.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
 }
 .media-showcase.is-expanded,
 .media-showcase:focus-within {
-	max-width: 34rem; /* Expands smoothly when scrolled into view or playing */
+	max-width: 34rem; /* Expands smoothly when scrolled past threshold or playing */
 }
 .media-showcase video,
 .media-showcase img,
@@ -143,6 +154,50 @@ footer {
 .media-showcase.is-expanded iframe,
 .media-showcase:focus-within iframe {
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Staggered Entrance Animations */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.avatar,
+main h1,
+.button-stack .button {
+	animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.avatar { animation-delay: 0.05s; }
+main h1 { animation-delay: 0.14s; }
+.button-stack .button:nth-child(1) { animation-delay: 0.22s; }
+.button-stack .button:nth-child(2) { animation-delay: 0.29s; }
+.button-stack .button:nth-child(3) { animation-delay: 0.36s; }
+.button-stack .button:nth-child(4) { animation-delay: 0.43s; }
+.button-stack .button:nth-child(5) { animation-delay: 0.50s; }
+.button-stack .button:nth-child(6) { animation-delay: 0.57s; }
+
+/* Ensure enough vertical room on tall screens to trigger scroll reveal */
+body {
+	min-height: 115vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.avatar,
+	main h1,
+	.button-stack .button {
+		animation: none;
+	}
+	.media-showcase {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+		transition: none;
+	}
 }
 
 /* Responsive adjustments */
